@@ -140,7 +140,7 @@ function buildCharts() {
   const carrierContext = document.getElementById("carrierChart").getContext("2d");
   const criticalContext = document.getElementById("criticalChart").getContext("2d");
 
-  Chart.defaults.color = "#cbd5e1";
+  Chart.defaults.color = "#b6c1cf";
   Chart.defaults.font.family = "Inter, Arial, sans-serif";
   Chart.defaults.plugins.legend.labels.usePointStyle = true;
 
@@ -153,7 +153,7 @@ function buildCharts() {
           label: "Entregas atrasadas",
           data: [],
           borderRadius: 8,
-          backgroundColor: createGradient(regionContext, "rgba(34, 211, 238, 0.95)", "rgba(139, 92, 246, 0.72)")
+          backgroundColor: createGradient(regionContext, "rgba(45, 212, 191, 0.95)", "rgba(37, 99, 235, 0.72)")
         }
       ]
     },
@@ -162,11 +162,11 @@ function buildCharts() {
       maintainAspectRatio: false,
       plugins: {
         legend: { display: false },
-        tooltip: { backgroundColor: "#020617", borderColor: "rgba(34, 211, 238, 0.32)", borderWidth: 1 }
+        tooltip: { backgroundColor: "#101820", borderColor: "rgba(45, 212, 191, 0.32)", borderWidth: 1 }
       },
       scales: {
         x: { grid: { display: false } },
-        y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: "rgba(148, 163, 184, 0.12)" } }
+        y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: "rgba(148, 163, 184, 0.14)" } }
       }
     }
   });
@@ -179,9 +179,9 @@ function buildCharts() {
         {
           data: [],
           borderWidth: 3,
-          borderColor: "#111827",
+          borderColor: "#101820",
           hoverOffset: 12,
-          backgroundColor: ["#22d3ee", "#8b5cf6", "#ec4899"]
+          backgroundColor: ["#2dd4bf", "#2563eb", "#f4b942"]
         }
       ]
     },
@@ -191,7 +191,7 @@ function buildCharts() {
       cutout: "62%",
       plugins: {
         legend: { position: "bottom" },
-        tooltip: { backgroundColor: "#020617", borderColor: "rgba(139, 92, 246, 0.32)", borderWidth: 1 }
+        tooltip: { backgroundColor: "#101820", borderColor: "rgba(37, 99, 235, 0.32)", borderWidth: 1 }
       }
     }
   });
@@ -205,7 +205,7 @@ function buildCharts() {
           label: "Dias de atraso",
           data: [],
           borderRadius: 8,
-          backgroundColor: createGradient(criticalContext, "rgba(251, 113, 133, 0.95)", "rgba(250, 204, 21, 0.62)")
+          backgroundColor: createGradient(criticalContext, "rgba(239, 111, 108, 0.95)", "rgba(244, 185, 66, 0.66)")
         }
       ]
     },
@@ -215,10 +215,10 @@ function buildCharts() {
       maintainAspectRatio: false,
       plugins: {
         legend: { display: false },
-        tooltip: { backgroundColor: "#020617", borderColor: "rgba(251, 113, 133, 0.32)", borderWidth: 1 }
+        tooltip: { backgroundColor: "#101820", borderColor: "rgba(239, 111, 108, 0.32)", borderWidth: 1 }
       },
       scales: {
-        x: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: "rgba(148, 163, 184, 0.12)" } },
+        x: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: "rgba(148, 163, 184, 0.14)" } },
         y: { grid: { display: false } }
       }
     }
