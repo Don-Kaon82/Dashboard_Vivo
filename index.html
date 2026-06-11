@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Logístico Inteligente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <main class="dashboard-shell">
+    <section class="dashboard" id="overview">
+      <header class="dashboard-header">
+        <div>
+          <p class="eyebrow">Monitoramento Logístico</p>
+          <h1>Dashboard Inteligente de Entregas</h1>
+        </div>
+        <div class="header-actions">
+          <div class="header-status">
+            <span class="pulse"></span>
+            Dados atualizados
+          </div>
+          <button class="export-button" id="exportButton" type="button">Exportar Relatório</button>
+        </div>
+      </header>
+
+      <section class="kpi-grid" aria-label="Indicadores principais">
+        <article class="kpi-card primary">
+          <span>Total de Entregas</span>
+          <strong class="counter" id="totalEntregas">0</strong>
+          <small>Volume operacional</small>
+        </article>
+        <article class="kpi-card secondary">
+          <span>Entregas Atrasadas</span>
+          <strong class="counter" id="entregasAtrasadas">0</strong>
+          <small>Ocorrências em aberto</small>
+        </article>
+        <article class="kpi-card metric danger">
+          <span>Percentual de Atraso</span>
+          <strong class="counter" id="percentualAtraso">0%</strong>
+        </article>
+        <article class="kpi-card metric accent">
+          <span>Transportadora Crítica</span>
+          <strong id="transportadoraCritica">-</strong>
+        </article>
+      </section>
+
+      <section class="filters-panel" id="filters" aria-label="Filtros do dashboard">
+        <div class="filter-group">
+          <label for="regionFilter">Região</label>
+          <select id="regionFilter">
+            <option value="Todas">Todas as regiões</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="carrierFilter">Transportadora</label>
+          <select id="carrierFilter">
+            <option value="Todas">Todas as transportadoras</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="dashboard-grid" id="charts">
+        <article class="chart-card main-chart">
+          <div class="card-heading">
+            <h2>Ranking de Entregas Críticas</h2>
+            <span>dias de atraso</span>
+          </div>
+          <div class="chart-wrapper horizontal">
+            <canvas id="criticalChart"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card side-chart">
+          <div class="card-heading">
+            <h2>Comparação entre Transportadoras</h2>
+            <span>participação</span>
+          </div>
+          <div class="chart-wrapper doughnut">
+            <canvas id="carrierChart"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <div class="card-heading">
+            <h2>Atrasos por Região</h2>
+            <span>quantidade</span>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="regionChart"></canvas>
+          </div>
+        </article>
+
+        <article class="alerts-panel" id="alerts" aria-labelledby="alertsTitle">
+          <div class="card-heading">
+            <h2 id="alertsTitle">Alertas Operacionais</h2>
+            <span>prioridades</span>
+          </div>
+          <div class="alerts-list" id="alertsList"></div>
+        </article>
+      </section>
+
+      <section class="data-grid">
+        <article class="table-card deliveries-card" id="deliveries">
+          <div class="card-heading">
+            <h2>Tabela de Entregas</h2>
+            <span>controle detalhado</span>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Transportadora</th>
+                  <th>Região</th>
+                  <th>Prazo</th>
+                  <th>Dias Reais</th>
+                  <th>Dias de Atraso</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="deliveriesTable"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="table-card ranking-card" id="ranking">
+          <div class="card-heading">
+            <h2>Ranking de Problemas</h2>
+            <span>transportadoras</span>
+          </div>
+          <div class="table-wrapper compact">
+            <table>
+              <thead>
+                <tr>
+                  <th>Posição</th>
+                  <th>Transportadora</th>
+                  <th>Quantidade de atrasos</th>
+                </tr>
+              </thead>
+              <tbody id="rankingTable"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
